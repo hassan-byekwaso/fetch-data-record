@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Posts</title>
+</head>
+<body>
+  <h2>Posts 0 to 5</h2>
+  <ul id="postList"></ul>
+
+  <script>
+    let apiURL = "https://jsonplaceholder.typicode.com/posts";
+
+    fetch(apiURL)
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        console.log(data); // See all posts in console
+
+        let list = document.getElementById("postList");
+
+        // Get first 5 posts only
+        data.slice(0, 5).forEach(function(post) {
+          let li = document.createElement("li");
+          li.textContent = post.title; // show post title
+          list.appendChild(li);
+        });
+      })
+      .catch(function(error) {
+        console.error("Error fetching posts:", error);
+      });
+  </script>
+</body>
+</html>
